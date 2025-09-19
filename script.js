@@ -1,7 +1,10 @@
 const players = document.querySelector(".players");
+const message = document.querySelector(".message");
 const player = document.querySelector(".player");
-const winers = document.querySelector(".winers");
+const continerStartGame = document.querySelector(".continer-message");
+const winers = document.querySelector(".winers"); 
 const resetBtn = document.querySelector(".reset");
+const startBtn = document.querySelector(".btn-start");
 const items = document.querySelectorAll(".items");
 let circle = Number(localStorage.getItem("circleWin")) || 0;
 let xmark = Number(localStorage.getItem("xmarkWin")) || 0;
@@ -14,7 +17,9 @@ let cubeItem = [
     ["4", "5", "6"],
     ["7", "8", "9"]
 ];
-
+const startGame = () => {
+    continerStartGame.style.display = 'none';
+}
 const setItems = (item, row, column) => {
     item.classList.remove("clicked");
     cube--;
@@ -27,6 +32,11 @@ const setItems = (item, row, column) => {
     cubeItem[row][column] = itemClass;
 }
 const resetGame = () => {
+       cubeItem = [
+            ["1", "2", "3"],
+            ["4", "5", "6"],
+            ["7", "8", "9"]
+        ];
     items.forEach(el => {
         el.classList.remove("fa-regular", "fa-circle", "fa-fa-sharp", "fa-solid", "fa-xmark");
         el.classList.add("clicked");
@@ -54,19 +64,27 @@ const checkItems = (item, row, column) => {
         cubeItem[0][0] === cubeItem[1][1] && cubeItem[1][1] === cubeItem[2][2] ||
         cubeItem[0][2] === cubeItem[1][1] && cubeItem[1][1] === cubeItem[2][0]) {
         players.style.justifyContent === "start" ? circle++ : xmark++;
+        continerStartGame.style.display = 'flex';
+        message.innerHTML = `<i class=" ${players.style.justifyContent !== "start" ?
+            "fa-fa-sharp fa-solid fa-xmark" :
+            "fa-regular fa-circle"}"></i> is the winner
+        <div>
+        <i class="fa-fa-sharp fa-solid fa-xmark"></i>
+        ${xmark} - ${circle}
+        <i class="fa-regular fa-circle"></i>
+      </div>
+        `;
+        startBtn.innerHTML='Play again';
         localStorage.setItem("circleWin", circle);
         localStorage.setItem("xmarkWin", xmark);
         winers.innerHTML = `${xmark} - ${circle}`;
-        cubeItem = [
-            ["1", "2", "3"],
-            ["4", "5", "6"],
-            ["7", "8", "9"]
-        ];
+
+     
         resetGame();
     }
 };
 resetBtn.addEventListener("click", () => {
-    resetGame()
+    resetGame();
     xmark = 0;
     circle = 0;
     localStorage.setItem("circleWin", circle);
